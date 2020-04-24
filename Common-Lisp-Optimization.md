@@ -1,14 +1,8 @@
-I was playing around with optimization in CL... I started with a very simplistic `add` function:
+I was playing around with optimization in CL... I started with a very simplistic `add` function, which I disassembled with `(disassemble 'add)`:
 
 ```lisp
 (defun add (x y)
   (+ x y))
-```
-
-Then:
-
-```lisp
-(disassemble 'add)
 
 ; disassembly for ADD
 ; Size: 37 bytes. Origin: #x227C0DAB                          ; ADD
@@ -34,11 +28,7 @@ But it's bulky, and we call the generic method `+`. Can we do better? Let's ask 
 (defun add (x y)
   (declare (optimize (speed 3)))
   (+ x y))
-```
 
-Disassemble:
-
-```lisp
 ; disassembly for ADD
 ; Size: 15 bytes. Origin: #x227C0ECC                          ; ADD
 ; CC:       FF1425C000B021   CALL QWORD PTR [#x21B000C0]      ; GENERIC-+
@@ -55,11 +45,7 @@ Much better! But what is that invalid argument count trap? That's a test for arg
 (defun add (x y)
   (declare (optimize (speed 3) (safety 0) (debug 0)))
   (+ x y))
-```
 
-Disassemble:
-
-```lisp
 ; disassembly for ADD
 ; Size: 13 bytes. Origin: #x227C0F56                          ; ADD
 ; 56:       FF1425C000B021   CALL QWORD PTR [#x21B000C0]      ; GENERIC-+
@@ -77,10 +63,7 @@ Okay, now, to not be "generic", we need to be specific. Let's assume we'll alway
            (type (signed-byte 32) x)
            (type (signed-byte 32) y))
   (+ x y))
-```
 
-Disassemble:
-```lisp
 ; disassembly for ADD
 ; Size: 9 bytes. Origin: #x227C0FD6                           ; ADD
 ; 6:       4801FA           ADD RDX, RDI
