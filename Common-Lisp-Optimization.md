@@ -9,6 +9,7 @@ Then:
 
 ```lisp
 (disassemble 'add)
+
 ; disassembly for ADD
 ; Size: 37 bytes. Origin: #x227C0DAB                          ; ADD
 ; AB:       498B4510         MOV RAX, [R13+16]                ; thread.binding-stack-pointer
