@@ -639,3 +639,8 @@ of the introduced feature.
 |/ / /               *
 * / /
 ```
+
+## Resources
+
+* https://learngitbranching.js.org/?NODEMO -- freeform play
+* https://learngitbranching.js.org/ -- guided play
