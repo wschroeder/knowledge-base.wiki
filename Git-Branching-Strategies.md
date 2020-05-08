@@ -18,8 +18,6 @@ are equivalent to providing the code for other developers quickly, and merge
 conflicts may be resolved earlier and in smaller form than with long-running
 branches.
 
-This strategy looks like the Hybrid commit tree approach above:
-
 ```
 *--*--*---------*------*--*------*  master = release
        \       / \    /    \    /
