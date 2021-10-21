@@ -42,9 +42,7 @@ with {:ok, buried_json}         <- get_buried_json(result),
      {:ok, hex}                 <- color_to_hex(color) do
   {:ok, "Color code is: #{hex}"}   # return this
 else
-  {:get_buried,    {:error, message}} -> {:failed_to_get_buried,      message}
-  {:decode_buried, {:error, message}} -> {:failed_to_decode_buried,   message}
-  {:hexed,         {:error, message}} -> {:failed_to_get_hexed_color, message}
+  {:error, message} -> {:failed, message}
 end
 ```
 
