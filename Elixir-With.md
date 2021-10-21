@@ -56,9 +56,9 @@ fell through to the more generic error form?
 The solution I came up with recently is to tag, or type, each call:
 
 ```elixir
-with {:get_buried,    {:ok, buried_json}}         <- {:get_buried,    get_buried_json(result)},
-     {:decode_buried, {:ok, %{"color" => color}}} <- {:decode_buried, Jason.decode(buried_json)},
-     {:hexed,         {:ok, hex}}                 <- {:hexed,         color_to_hex(color)} do
+with {_, {:ok, buried_json}}         <- {:get_buried,    get_buried_json(result)},
+     {_, {:ok, %{"color" => color}}} <- {:decode_buried, Jason.decode(buried_json)},
+     {_, {:ok, hex}}                 <- {:hexed,         color_to_hex(color)} do
   {:ok, "Color code is: #{hex}"}   # return this
 else
   {:get_buried,    {:error, message}} -> {:failed_to_get_buried,      message}
